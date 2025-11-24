@@ -1,32 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { Brain, TrendingUp, AlertTriangle, CheckCircle } from "lucide-react";
+import { useAirAware } from "@/contexts/AirAwareContext";
 
-const predictions = [
-  {
-    id: 1,
-    area: "Jakarta Pusat",
-    prediction: "Kualitas udara akan memburuk dalam 2 jam ke depan",
-    level: "warning",
-    confidence: 87,
-    icon: AlertTriangle,
-  },
-  {
-    id: 2,
-    area: "Jakarta Selatan",
-    prediction: "Kondisi udara tetap baik hingga sore hari",
-    level: "good",
-    confidence: 92,
-    icon: CheckCircle,
-  },
-  {
-    id: 3,
-    area: "Jakarta Utara",
-    prediction: "Peningkatan polusi signifikan diprediksi pukul 17:00",
-    level: "danger",
-    confidence: 78,
-    icon: TrendingUp,
-  },
-];
+const getIcon = (level: string) => {
+  if (level === "good") return CheckCircle;
+  if (level === "moderate" || level === "unhealthy") return AlertTriangle;
+  return TrendingUp;
+};
 
 const recommendations = [
   {
@@ -50,6 +30,7 @@ const recommendations = [
 ];
 
 const AIPrediction = () => {
+  const { predictions } = useAirAware();
   return (
     <section className="py-20 px-4">
       <div className="container mx-auto">
@@ -68,21 +49,21 @@ const AIPrediction = () => {
           <div>
             <h3 className="text-2xl font-bold mb-6">Prediksi Kualitas Udara</h3>
             <div className="space-y-4">
-              {predictions.map((pred) => {
-                const Icon = pred.icon;
+              {predictions.slice(0, 3).map((pred, index) => {
+                const Icon = getIcon(pred.level);
                 const bgColor = pred.level === "good" 
                   ? "bg-success/10" 
-                  : pred.level === "warning" 
+                  : pred.level === "moderate" 
                   ? "bg-warning/10" 
                   : "bg-danger/10";
                 const textColor = pred.level === "good" 
                   ? "text-success" 
-                  : pred.level === "warning" 
+                  : pred.level === "moderate" 
                   ? "text-warning" 
                   : "text-danger";
 
                 return (
-                  <Card key={pred.id} className="p-5 shadow-lg hover:shadow-xl transition-all">
+                  <Card key={index} className="p-5 shadow-lg hover:shadow-xl transition-all">
                     <div className="flex items-start gap-4">
                       <div className={`p-3 rounded-lg ${bgColor}`}>
                         <Icon className={`w-5 h-5 ${textColor}`} />

@@ -1,13 +1,13 @@
 import { Card } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
+import { useAirAware } from "@/contexts/AirAwareContext";
 
-const mockLocations = [
-  { id: 1, name: "Jakarta Pusat", pm25: 45, lat: -6.2088, lng: 106.8456, status: "moderate" },
-  { id: 2, name: "Jakarta Selatan", pm25: 28, lat: -6.2615, lng: 106.8106, status: "good" },
-  { id: 3, name: "Jakarta Utara", pm25: 52, lat: -6.1385, lng: 106.8635, status: "unhealthy" },
-  { id: 4, name: "Jakarta Barat", pm25: 38, lat: -6.1668, lng: 106.7625, status: "moderate" },
-  { id: 5, name: "Jakarta Timur", pm25: 22, lat: -6.2250, lng: 106.9004, status: "good" },
-];
+const getStatus = (pm25: number): string => {
+  if (pm25 <= 12) return "good";
+  if (pm25 <= 35) return "moderate";
+  if (pm25 <= 55) return "unhealthy";
+  return "dangerous";
+};
 
 const getStatusColor = (status: string) => {
   switch (status) {
@@ -25,6 +25,16 @@ const getStatusColor = (status: string) => {
 };
 
 const Map = () => {
+  const { sensorData } = useAirAware();
+  
+  const locations = sensorData.map((sensor) => ({
+    id: sensor.id,
+    name: sensor.location,
+    pm25: sensor.pm25,
+    lat: sensor.lat,
+    lng: sensor.lng,
+    status: getStatus(sensor.pm25),
+  }));
   return (
     <section className="py-20 px-4 bg-muted/30">
       <div className="container mx-auto">
@@ -41,7 +51,7 @@ const Map = () => {
               <div className="relative aspect-video bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 rounded-lg overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="relative w-full h-full">
-                    {mockLocations.map((location) => (
+                    {locations.map((location) => (
                       <div
                         key={location.id}
                         className="absolute transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer"
@@ -90,7 +100,7 @@ const Map = () => {
                 Lokasi Sensor Aktif
               </h3>
               <div className="space-y-3">
-                {mockLocations.map((location) => (
+                {locations.map((location) => (
                   <div key={location.id} className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/50 transition-colors">
                     <div>
                       <p className="text-sm font-medium">{location.name}</p>
@@ -104,7 +114,7 @@ const Map = () => {
 
             <Card className="p-4 shadow-lg bg-gradient-card">
               <h3 className="font-semibold mb-2">Total Sensor Terpasang</h3>
-              <p className="text-3xl font-bold text-primary">{mockLocations.length}</p>
+              <p className="text-3xl font-bold text-primary">{locations.length}</p>
               <p className="text-xs text-muted-foreground mt-1">Jaringan sensor komunitas aktif</p>
             </Card>
           </div>
