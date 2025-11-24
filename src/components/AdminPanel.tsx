@@ -5,8 +5,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAirAware } from "@/contexts/AirAwareContext";
 import { useToast } from "@/hooks/use-toast";
-import { Database, Users, Award, TrendingUp } from "lucide-react";
+import { Database, Users, Award, TrendingUp, Download } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { exportToJSON, exportToCSV, prepareSensorDataForExport, prepareUserDataForExport, prepareRewardDataForExport } from "@/utils/exportData";
 
 const AdminPanel = () => {
   const { sensorData, users, rewardLogs, addSensorData, addReward, getTotalSensors, getTotalUsers, getTotalRewards } = useAirAware();
@@ -74,6 +75,45 @@ const AdminPanel = () => {
     setRewardForm({ userId: "", points: 0, reason: "" });
   };
 
+  const handleExportSensorData = (format: 'json' | 'csv') => {
+    const preparedData = prepareSensorDataForExport(sensorData);
+    if (format === 'json') {
+      exportToJSON(preparedData, 'airaware-sensor-data');
+    } else {
+      exportToCSV(preparedData, 'airaware-sensor-data');
+    }
+    toast({
+      title: "Export Berhasil",
+      description: `Data sensor berhasil diexport ke ${format.toUpperCase()}`,
+    });
+  };
+
+  const handleExportUserData = (format: 'json' | 'csv') => {
+    const preparedData = prepareUserDataForExport(users);
+    if (format === 'json') {
+      exportToJSON(preparedData, 'airaware-users');
+    } else {
+      exportToCSV(preparedData, 'airaware-users');
+    }
+    toast({
+      title: "Export Berhasil",
+      description: `Data users berhasil diexport ke ${format.toUpperCase()}`,
+    });
+  };
+
+  const handleExportRewardData = (format: 'json' | 'csv') => {
+    const preparedData = prepareRewardDataForExport(rewardLogs);
+    if (format === 'json') {
+      exportToJSON(preparedData, 'airaware-rewards');
+    } else {
+      exportToCSV(preparedData, 'airaware-rewards');
+    }
+    toast({
+      title: "Export Berhasil",
+      description: `Data rewards berhasil diexport ke ${format.toUpperCase()}`,
+    });
+  };
+
   return (
     <section className="py-20 px-4 bg-muted/30">
       <div className="container mx-auto">
@@ -136,7 +176,27 @@ const AdminPanel = () => {
           <TabsContent value="sensors">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="p-6 shadow-lg">
-                <h3 className="text-xl font-bold mb-4">Tambah Sensor Baru</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold">Tambah Sensor Baru</h3>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleExportSensorData('csv')}
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      CSV
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleExportSensorData('json')}
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      JSON
+                    </Button>
+                  </div>
+                </div>
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="location">Lokasi</Label>
@@ -241,7 +301,27 @@ const AdminPanel = () => {
 
           <TabsContent value="users">
             <Card className="p-6 shadow-lg">
-              <h3 className="text-xl font-bold mb-4">Registered Users</h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-xl font-bold">Registered Users</h3>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleExportUserData('csv')}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    CSV
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleExportUserData('json')}
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    JSON
+                  </Button>
+                </div>
+              </div>
               <div className="space-y-3">
                 {users.map((user) => (
                   <div key={user.id} className="p-4 bg-muted/50 rounded-lg">
@@ -302,7 +382,27 @@ const AdminPanel = () => {
               </Card>
 
               <Card className="p-6 shadow-lg">
-                <h3 className="text-xl font-bold mb-4">Recent Rewards</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold">Recent Rewards</h3>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleExportRewardData('csv')}
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      CSV
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleExportRewardData('json')}
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      JSON
+                    </Button>
+                  </div>
+                </div>
                 <div className="space-y-3 max-h-[400px] overflow-y-auto">
                   {rewardLogs.slice().reverse().map((log) => (
                     <div key={log.id} className="p-3 bg-muted/50 rounded-lg">
