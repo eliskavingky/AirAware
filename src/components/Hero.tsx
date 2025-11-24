@@ -37,15 +37,6 @@ const Hero = () => {
           <p className="text-lg md:text-xl mb-8 opacity-90 animate-fade-in-up animation-delay-300">
             Jaringan Sensor IoT + AI + DePIN + Web3 untuk Udara Lebih Bersih
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-400">
-            <Button size="lg" variant="secondary" className="text-lg px-8 shadow-xl" onClick={() => navigate('/analytics')}>
-              Lihat Dashboard
-            </Button>
-            <Button size="lg" variant="hero" className="text-lg px-8 shadow-xl" onClick={() => navigate('/register-sensor')}>
-              Daftar Sensor
-            </Button>
-          </div>
         </div>
       </div>
 
