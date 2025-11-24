@@ -1,8 +1,11 @@
 import { Cloud, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
       <div 
@@ -36,11 +39,11 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-400">
-            <Button size="lg" variant="secondary" className="text-lg px-8 shadow-xl">
+            <Button size="lg" variant="secondary" className="text-lg px-8 shadow-xl" onClick={() => navigate('/analytics')}>
               Lihat Dashboard
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-              Pelajari Lebih Lanjut
+            <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 border-white text-white hover:bg-white hover:text-primary" onClick={() => navigate('/register-sensor')}>
+              Daftar Sensor
             </Button>
           </div>
         </div>
