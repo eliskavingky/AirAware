@@ -1,73 +1,38 @@
-# Welcome to your Lovable project
+AirAware – Community Air Quality Monitor 🌬️
 
-## Project info
+AirAware is a simple IoT + AI + DePIN + Web3 project that helps communities monitor air quality in real time.
+The system collects environmental data, predicts pollution hotspots, and rewards users who contribute data.
 
-**URL**: https://lovable.dev/projects/bca72a84-6a45-4991-83df-39b39bd6dc60
+For the MVP, AirAware uses simulated sensor data, so it can run fully even without real IoT hardware.
 
-## How can I edit this code?
+What AirAware Does
 
-There are several ways of editing your application.
+Collects PM2.5, CO₂, temperature, and humidity
 
-**Use Lovable**
+Shows real-time air quality on a dashboard
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/bca72a84-6a45-4991-83df-39b39bd6dc60) and start prompting.
+Predicts pollution hotspots with a small AI model
 
-Changes made via Lovable will be committed automatically to this repo.
+Rewards contributors with a Web3 smart contract
 
-**Use your preferred IDE**
+Supports full simulation mode for demo/hackathon use
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+How It Works (Simple Explanation)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Sensors—or the built-in simulation—send air quality data to the backend.
 
-Follow these steps:
+The backend stores the data, calculates AQI, and updates the dashboard via WebSocket.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The AI module analyzes the data and gives simple predictions.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Users who send data receive reward points through the smart contract (or mock mode).
 
-# Step 3: Install the necessary dependencies.
-npm i
+Why Simulation Mode
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+No IoT device needed
 
-**Edit a file directly in GitHub**
+Still demonstrates the full flow
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Useful for testing, demos, and hackathons
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/bca72a84-6a45-4991-83df-39b39bd6dc60) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Generates realistic PM2.5, CO₂, temperature, and humidity values
