@@ -42,7 +42,7 @@ const Hero = () => {
             <Button size="lg" variant="secondary" className="text-lg px-8 shadow-xl" onClick={() => navigate('/analytics')}>
               Lihat Dashboard
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 bg-white/10 border-white text-white hover:bg-white hover:text-primary" onClick={() => navigate('/register-sensor')}>
+            <Button size="lg" variant="hero" className="text-lg px-8 shadow-xl" onClick={() => navigate('/register-sensor')}>
               Daftar Sensor
             </Button>
           </div>
