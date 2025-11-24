@@ -1,13 +1,6 @@
-import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Thermometer, Droplets, Wind, Activity } from "lucide-react";
-
-interface SensorData {
-  pm25: number;
-  co2: number;
-  temperature: number;
-  humidity: number;
-}
+import { useAirAware } from "@/contexts/AirAwareContext";
 
 const getAirQualityLevel = (pm25: number) => {
   if (pm25 <= 12) return { level: "Baik", color: "text-success", bg: "bg-success/10" };
@@ -17,27 +10,17 @@ const getAirQualityLevel = (pm25: number) => {
 };
 
 const Dashboard = () => {
-  const [sensorData, setSensorData] = useState<SensorData>({
-    pm25: 25,
-    co2: 420,
-    temperature: 28,
-    humidity: 65,
-  });
+  const { sensorData } = useAirAware();
+  
+  // Calculate average values from all sensors
+  const avgData = sensorData.length > 0 ? {
+    pm25: sensorData.reduce((sum, s) => sum + s.pm25, 0) / sensorData.length,
+    co2: sensorData.reduce((sum, s) => sum + s.co2, 0) / sensorData.length,
+    temperature: sensorData.reduce((sum, s) => sum + s.temperature, 0) / sensorData.length,
+    humidity: sensorData.reduce((sum, s) => sum + s.humidity, 0) / sensorData.length,
+  } : { pm25: 0, co2: 0, temperature: 0, humidity: 0 };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSensorData({
-        pm25: Math.random() * 50 + 10,
-        co2: Math.random() * 200 + 380,
-        temperature: Math.random() * 8 + 24,
-        humidity: Math.random() * 20 + 55,
-      });
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const airQuality = getAirQualityLevel(sensorData.pm25);
+  const airQuality = getAirQualityLevel(avgData.pm25);
 
   return (
     <section className="py-20 px-4">
@@ -61,7 +44,7 @@ const Dashboard = () => {
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">PM2.5</p>
-              <p className="text-3xl font-bold">{sensorData.pm25.toFixed(1)}</p>
+              <p className="text-3xl font-bold">{avgData.pm25.toFixed(1)}</p>
               <p className="text-xs text-muted-foreground">μg/m³</p>
             </div>
           </Card>
@@ -75,7 +58,7 @@ const Dashboard = () => {
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">CO2</p>
-              <p className="text-3xl font-bold">{Math.round(sensorData.co2)}</p>
+              <p className="text-3xl font-bold">{Math.round(avgData.co2)}</p>
               <p className="text-xs text-muted-foreground">ppm</p>
             </div>
           </Card>
@@ -89,7 +72,7 @@ const Dashboard = () => {
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Suhu</p>
-              <p className="text-3xl font-bold">{sensorData.temperature.toFixed(1)}</p>
+              <p className="text-3xl font-bold">{avgData.temperature.toFixed(1)}</p>
               <p className="text-xs text-muted-foreground">°C</p>
             </div>
           </Card>
@@ -103,7 +86,7 @@ const Dashboard = () => {
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Kelembapan</p>
-              <p className="text-3xl font-bold">{Math.round(sensorData.humidity)}</p>
+              <p className="text-3xl font-bold">{Math.round(avgData.humidity)}</p>
               <p className="text-xs text-muted-foreground">%</p>
             </div>
           </Card>
