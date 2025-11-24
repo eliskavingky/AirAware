@@ -98,7 +98,7 @@ const RegisterSensor = () => {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-20">
         <Card className="p-12 max-w-lg text-center shadow-xl animate-scale-in">
           <div className="flex justify-center mb-6">
             <div className="w-20 h-20 rounded-full bg-success/20 flex items-center justify-center">
@@ -138,8 +138,8 @@ const RegisterSensor = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="bg-gradient-hero py-20 px-4">
+    <div className="min-h-screen bg-background pt-16">
+      <div className="bg-gradient-hero py-16 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-3 text-white mb-4">
             <Wifi className="w-8 h-8" />

@@ -49,8 +49,8 @@ const Analytics = () => {
   const co2Trend = calculateTrend(historicalData.map(d => d.co2));
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="bg-gradient-hero py-20 px-4">
+    <div className="min-h-screen bg-background pt-16">
+      <div className="bg-gradient-hero py-16 px-4">
         <div className="container mx-auto">
           <div className="flex items-center gap-3 text-white mb-4">
             <TrendingUp className="w-8 h-8" />
